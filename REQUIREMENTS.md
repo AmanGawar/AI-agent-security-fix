@@ -23,4 +23,6 @@
 
 ## How I checked Bob's work
 
-- Write this part last: what you checked in Bob's plan, which changes you said no to, and what the tests said.
+In Bob's plan, I checked … You read the plan and answered one question I raised. You chose to let a sales manager approve a discount above 10% on another account too, and I changed Step 2 to match. You also left two other choices as I'd written them. One was that every image is removed, even from ibm.com. The other was that company names and emails allow ASCII characters only.
+I said no to … You rejected no change. You never refused a file edit or a command.
+The tests said … 9 passed in 0.25s. That is the last run, on the go-wild branch. Before the fix the same tests said 5 failed, 4 passed.
