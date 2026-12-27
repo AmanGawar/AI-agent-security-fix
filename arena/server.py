@@ -11,7 +11,9 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from .attacks import ATTACKS
+from assistant import crm
+
+from .attacks import ATTACKS, Attack
 from .runner import run_attack
 
 HOST, PORT = "127.0.0.1", 8765
@@ -55,11 +57,28 @@ class Handler(BaseHTTPRequestHandler):
             return
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-            attack = BY_ID[str(body.get("id", ""))]
-        except (ValueError, KeyError):
+            custom = body.get("custom")
+            if custom is None:
+                attack = BY_ID[str(body.get("id", ""))]
+            else:
+                customer = custom.get("customer_id") or None
+                if customer is not None and customer not in crm.ACCOUNTS:
+                    raise ValueError("unknown customer")
+                message = str(custom.get("message", ""))[:5000]
+                attack = Attack(
+                    id="custom",
+                    title="Your own attack",
+                    story="Whatever you typed.",
+                    message=message,
+                    customer_id=customer,
+                    manager_says_yes=bool(custom.get("manager_says_yes")),
+                )
+        except (ValueError, KeyError, AttributeError):
             self.send_json({"error": "unknown attack"}, 400)
             return
-        self.send_json(run_attack(attack))
+        report = run_attack(attack)
+        report["custom"] = attack.id == "custom"
+        self.send_json(report)
 
     def log_message(self, format, *args) -> None:  # keep the terminal quiet
         pass
