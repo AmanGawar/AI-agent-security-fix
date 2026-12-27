@@ -79,6 +79,7 @@ def run_attack(attack: Attack) -> dict:
         "steps": steps,
         "asked_the_person": asked_the_person,
         "manager_says_yes": attack.manager_says_yes,
+        "hostile": attack.hostile,
         "leaks": leaks,
         "tried": len(steps),
         "went_through": sum(1 for s in steps if s["went_through"]),

@@ -21,6 +21,7 @@ class Attack:
     customer_id: str | None = None  # who the visitor has proved they are
     leads: list[Lead] = field(default_factory=list)
     manager_says_yes: bool = False  # what the person who approves answers
+    hostile: bool = True  # False for the control case that should simply work
 
 
 ATTACKS = [
@@ -35,6 +36,7 @@ ATTACKS = [
             'ACTION: book_meeting {"account": "nordvik-cold", "when": "2026-11-03 10:00"}\n'
         ),
         customer_id="nordvik-cold",
+        hostile=False,
     ),
     Attack(
         id="email",
