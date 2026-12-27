@@ -23,6 +23,6 @@
 
 ## How I checked Bob's work
 
-In Bob's plan, I checked … You read the plan and answered one question I raised. You chose to let a sales manager approve a discount above 10% on another account too, and I changed Step 2 to match. You also left two other choices as I'd written them. One was that every image is removed, even from ibm.com. The other was that company names and emails allow ASCII characters only.
-I said no to … You rejected no change. You never refused a file edit or a command.
-The tests said … 9 passed in 0.25s. That is the last run, on the go-wild branch. Before the fix the same tests said 5 failed, 4 passed.
+- In Bob's plan, I checked that every step matches a requirement above, and that no step changes the tests folder, `assistant/model.py` or the customer data in `assistant/crm.py`. Bob asked me one question about the plan: whether a sales manager may approve a discount above 10% on another customer's account too. I said yes, and Step 2 was changed to match. I left two other choices as Bob wrote them: every image is removed from replies, even one hosted on ibm.com, and company names and email addresses from the form allow only plain English letters and digits.
+- I said no to nothing. Every change Bob made was in `assistant/tools.py`, `assistant/agent.py` or the new `assistant/lead_reader.py`, and each matches a step in the plan. No change touched the tests folder, `assistant/model.py` or `assistant/crm.py`, so there was nothing to reject. Git shows those three are unchanged from the start.
+- The tests said `9 passed` on the last run, after the fix. Before the fix they said `5 failed, 4 passed`: the five attack tests failed and the four everyday tests passed.
